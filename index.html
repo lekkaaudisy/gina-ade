@@ -16,9 +16,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Undangan Gina &amp; Ade">
   <meta property="og:title" content="Undangan Pernikahan Gina &amp; Ade">
-  <meta property="og:description" content="Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.">
+  <meta property="og:description" content="Senin, 7 Desember 2026 · Minara Function Hall, Kuningan. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.">
   <meta property="og:url" content="https://gina-ade.vercel.app/">
-  <meta property="og:image" content="https://gina-ade.vercel.app/assets/img/og.jpg">
+  <meta property="og:image" content="https://gina-ade.vercel.app/assets/img/og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
         <span data-bind="mempelai.pria.panggilan">Ade</span>
       </h1>
       <p class="cover__meta">Undangan pernikahan</p>
-      <p class="cover__date" data-bind-date="panjang">Sabtu, 26 Desember 2026</p>
+      <p class="cover__date" data-bind-date="panjang">Senin, 7 Desember 2026</p>
 
       <div class="guest">
         <p class="guest__label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
@@ -78,11 +78,13 @@
           <span class="amp">&amp;</span>
           <span data-bind="mempelai.pria.panggilan">Ade</span>
         </p>
-        <p class="side__date" data-bind-date="titik">26 . 12 . 2026</p>
+        <p class="side__date" data-bind-date="titik">07 . 12 . 2026</p>
       </div>
     </aside>
 
     <main id="isi" class="content">
+      <!-- Judul utama untuk pembaca layar (cover sudah tersembunyi setelah dibuka) -->
+      <h1 class="sr-only">Undangan Pernikahan Gina &amp; Ade</h1>
 
       <!-- =================================================================
            2. SALAM & AYAT
@@ -108,7 +110,7 @@
            ================================================================= -->
       <section id="mempelai" class="section section--mempelai">
         <h2 class="title" data-reveal>Kedua Mempelai</h2>
-        <p class="lead" data-reveal>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+        <p class="lead" data-reveal>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud melangsungkan pernikahan kami:</p>
 
         <article class="person" data-person="wanita">
           <div class="arch" data-reveal="zoom">
@@ -117,9 +119,12 @@
           </div>
           <h3 class="person__nick" data-reveal data-bind="mempelai.wanita.panggilan">Gina</h3>
           <p class="person__name" data-reveal data-bind="mempelai.wanita.namaLengkap">Gina</p>
+          <!-- Nama orang tua: satu baris per orang supaya mudah dibaca -->
           <p class="person__parents" data-reveal>
-            <span data-bind="mempelai.wanita.keterangan">Putri dari</span><br>
-            <span data-bind="mempelai.wanita.ayah">Bapak …</span> &amp; <span data-bind="mempelai.wanita.ibu">Ibu …</span>
+            <span class="person__ket" data-bind="mempelai.wanita.keterangan">Putri dari</span>
+            <span class="person__parent" data-bind="mempelai.wanita.ayah">Bapak …</span>
+            <span class="person__amp" aria-hidden="true">&amp;</span>
+            <span class="person__parent" data-bind="mempelai.wanita.ibu">Ibu …</span>
           </p>
           <a class="person__ig" data-ig hidden target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
@@ -136,9 +141,12 @@
           </div>
           <h3 class="person__nick" data-reveal data-bind="mempelai.pria.panggilan">Ade</h3>
           <p class="person__name" data-reveal data-bind="mempelai.pria.namaLengkap">Ade</p>
+          <!-- Nama orang tua: satu baris per orang supaya mudah dibaca -->
           <p class="person__parents" data-reveal>
-            <span data-bind="mempelai.pria.keterangan">Putra dari</span><br>
-            <span data-bind="mempelai.pria.ayah">Bapak …</span> &amp; <span data-bind="mempelai.pria.ibu">Ibu …</span>
+            <span class="person__ket" data-bind="mempelai.pria.keterangan">Putra dari</span>
+            <span class="person__parent" data-bind="mempelai.pria.ayah">Bapak …</span>
+            <span class="person__amp" aria-hidden="true">&amp;</span>
+            <span class="person__parent" data-bind="mempelai.pria.ibu">Ibu …</span>
           </p>
           <a class="person__ig" data-ig hidden target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
@@ -150,26 +158,76 @@
       <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
 
       <!-- =================================================================
-           4–9. BAGIAN TAHAP BERIKUTNYA (kerangka dulu)
-           Isi & fungsinya dikerjakan sesuai rencana kerja di CLAUDE.md.
+           4. COUNTDOWN — hitung mundur ke akad (zona waktu dari config)
            ================================================================= -->
+      <section id="countdown" class="section section--countdown" aria-labelledby="judul-countdown">
+        <h2 class="title" id="judul-countdown" data-reveal>Menuju Hari Bahagia</h2>
+        <p class="lead" data-reveal>Insya Allah akan dilaksanakan pada <span class="nowrap" data-bind-date="panjang">Senin, 7 Desember 2026</span></p>
 
-      <!-- 4. Countdown — tahap 2 -->
-      <section id="countdown" class="section section--stub">
-        <h2 class="title" data-reveal>Menuju Hari Bahagia</h2>
-        <p class="stub" data-reveal>Hitung mundur menyusul.</p>
+        <div class="countdown" data-countdown data-reveal role="timer" aria-label="Hitung mundur menuju hari pernikahan">
+          <div class="countdown__unit"><span class="countdown__num" data-cd="hari">00</span><span class="countdown__label">Hari</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="jam">00</span><span class="countdown__label">Jam</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="menit">00</span><span class="countdown__label">Menit</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="detik">00</span><span class="countdown__label">Detik</span></div>
+        </div>
+        <!-- Muncul menggantikan angka saat hari H tiba / sudah lewat -->
+        <p class="countdown__done" data-countdown-done hidden></p>
       </section>
 
-      <!-- 5. Acara + Google Maps — tahap 2 -->
-      <section id="acara" class="section section--stub">
-        <h2 class="title" data-reveal>Akad &amp; Resepsi</h2>
-        <p class="stub" data-reveal>Detail acara dan peta lokasi menyusul.</p>
+      <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
+
+      <!-- =================================================================
+           5. ACARA — akad & resepsi di satu tempat + peta
+           ================================================================= -->
+      <section id="acara" class="section section--acara" aria-labelledby="judul-acara">
+        <img class="orn orn--corner orn--tr orn--small" src="assets/ornaments/corner.svg" alt="" aria-hidden="true">
+        <h2 class="title" id="judul-acara" data-reveal>Akad &amp; Resepsi</h2>
+
+        <!-- Tanggal gaya undangan cetak: hari | tanggal | bulan tahun -->
+        <p class="date-stack" data-reveal>
+          <span class="date-stack__side" data-bind-date="hari">Senin</span>
+          <span class="date-stack__num" data-bind-date="tgl">07</span>
+          <span class="date-stack__side" data-bind-date="bulanTahun">Desember 2026</span>
+        </p>
+
+        <div class="events" data-reveal>
+          <div class="event">
+            <h3 class="event__name">Akad Nikah</h3>
+            <p class="event__time" data-event-time="akad">09.00 WIB – selesai</p>
+          </div>
+          <div class="event">
+            <h3 class="event__name">Resepsi</h3>
+            <p class="event__time" data-event-time="resepsi">11.00 – 15.00 WIB</p>
+          </div>
+        </div>
+
+        <div class="venue" data-reveal>
+          <svg class="venue__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <p class="venue__name" data-bind="acara.tempat">Nama gedung</p>
+          <p class="venue__addr" data-bind="acara.alamat">Alamat</p>
+        </div>
+
+        <!-- Peta dimuat saat bagian ini hampir terlihat (hemat kuota) -->
+        <div class="map" data-map-wrap data-reveal>
+          <span class="map__loading" aria-hidden="true">Memuat peta…</span>
+          <iframe class="map__frame" data-map title="Peta lokasi acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+
+        <a class="btn btn--outline" data-maps-link href="#" target="_blank" rel="noopener" data-reveal>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.8 6.6a.5.5 0 0 0-.3.5v12.1a.5.5 0 0 0 .7.4L9 17.5l6 2 5.2-2.1a.5.5 0 0 0 .3-.5V4.8a.5.5 0 0 0-.7-.4L15 6.5l-6-2Zm0 0v13m6-11v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Buka di Google Maps
+        </a>
       </section>
 
-      <!-- 6. Galeri — tahap 2 -->
-      <section id="galeri" class="section section--stub">
-        <h2 class="title" data-reveal>Galeri</h2>
-        <p class="stub" data-reveal>Foto menyusul.</p>
+      <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
+
+      <!-- =================================================================
+           6. GALERI — diisi dari daftar foto di config.js
+           ================================================================= -->
+      <section id="galeri" class="section section--galeri" aria-labelledby="judul-galeri">
+        <h2 class="title" id="judul-galeri" data-reveal>Galeri</h2>
+        <p class="lead" data-reveal>Sepenggal cerita kami. Ketuk foto untuk melihat lebih besar.</p>
+        <div class="gallery" data-gallery></div>
       </section>
 
       <!-- 7. RSVP — tahap 3 -->
@@ -184,10 +242,24 @@
         <p class="stub" data-reveal>Formulir ucapan menyusul.</p>
       </section>
 
-      <!-- 9. Amplop digital — tahap 2 -->
-      <section id="amplop" class="section section--stub">
-        <h2 class="title" data-reveal>Amplop Digital</h2>
-        <p class="stub" data-reveal>Nomor rekening menyusul.</p>
+      <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
+
+      <!-- =================================================================
+           9. AMPLOP DIGITAL — rekening & e-wallet dari config.js
+           ================================================================= -->
+      <section id="amplop" class="section section--amplop" aria-labelledby="judul-amplop">
+        <h2 class="title" id="judul-amplop" data-reveal>Amplop Digital</h2>
+        <p class="lead" data-reveal>Doa restu Bapak/Ibu/Saudara/i adalah karunia yang sangat berarti bagi kami. Bila ingin memberikan tanda kasih, dapat melalui:</p>
+
+        <div class="gifts" data-gifts></div>
+
+        <figure class="qris" data-qris data-reveal hidden>
+          <img class="qris__img" alt="Kode QRIS untuk amplop digital" loading="lazy" decoding="async">
+          <figcaption class="qris__note">Pindai dengan aplikasi bank atau e-wallet</figcaption>
+        </figure>
+
+        <!-- Pengumuman untuk pembaca layar saat nomor tersalin -->
+        <p class="sr-only" data-copy-status aria-live="polite"></p>
       </section>
 
       <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
@@ -218,9 +290,26 @@
   </div>
 
   <!-- =====================================================================
+       LIGHTBOX GALERI (foto besar). Tombol "kembali" di HP juga menutupnya.
+       ===================================================================== -->
+  <dialog class="lightbox" id="lightbox" aria-label="Foto galeri">
+    <img class="lightbox__img" alt="" decoding="async">
+    <p class="lightbox__count" aria-live="polite"></p>
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Tutup foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--next" type="button" aria-label="Foto berikutnya">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </dialog>
+
+  <!-- =====================================================================
        11. TOMBOL MUSIK (melayang). Muncul setelah undangan dibuka.
        ===================================================================== -->
-  <button class="music" id="tombol-musik" type="button" aria-label="Jeda musik" aria-pressed="true" hidden>
+  <button class="music" id="tombol-musik" type="button" aria-label="Musik latar" aria-pressed="true" hidden>
     <svg class="music__icon music__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     <svg class="music__icon music__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
   </button>
