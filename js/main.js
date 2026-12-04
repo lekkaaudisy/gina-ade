@@ -162,12 +162,23 @@
   /* ---------- 5. Foto cover (opsional) ---------- */
   var coverFoto = clean(get(C, 'cover.foto'));
   if (coverFoto) {
+    var wadahFoto = $all('[data-cover-photo]');
+    // Tema "foto" (teks terang di atas gradasi gelap) langsung dipasang supaya
+    // tampilan tidak berkedip dari krem ke gelap saat foto selesai dimuat.
+    // Alamat lengkap (bukan relatif) supaya semua browser membacanya sama di dalam variabel CSS
+    var alamatFoto = coverFoto;
+    try { alamatFoto = new URL(coverFoto, window.location.href).href; } catch (e) { /* browser lama */ }
+    wadahFoto.forEach(function (el) {
+      el.style.setProperty('--foto', 'url("' + alamatFoto.replace(/["\\]/g, '') + '")');
+      el.parentElement.classList.add('has-photo');
+    });
     var probe = new Image();
     probe.onload = function () {
-      $all('[data-cover-photo]').forEach(function (el) {
-        el.style.backgroundImage = 'url("' + coverFoto.replace(/"/g, '%22') + '")';
-        el.classList.add('has-photo');
-      });
+      wadahFoto.forEach(function (el) { el.classList.add('is-loaded'); });
+    };
+    probe.onerror = function () {
+      // Foto tidak ketemu → kembali ke cover krem dengan bunga
+      wadahFoto.forEach(function (el) { el.parentElement.classList.remove('has-photo'); });
     };
     probe.src = coverFoto;
   }

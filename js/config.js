@@ -70,10 +70,10 @@ window.CONFIG = {
      Nomor boleh pakai spasi atau tanda hubung; yang disalin tamu hanya angkanya.
      tampilkan: true = bagian amplop muncul, false = disembunyikan.               */
   amplop: {
-    tampilkan: false,                               // TODO: ubah ke true setelah rekening asli diisi
+    tampilkan: true,
     rekening: [
-      { bank: "BCA",  nomor: "1234567890",   atasNama: "Gina Yustiani" },   // TODO: data asli (INI MASIH CONTOH!)
-      { bank: "DANA", nomor: "081234567890", atasNama: "Ade Yudiana" }      // TODO: data asli (INI MASIH CONTOH!)
+      { bank: "BNI", nomor: "1937609862", atasNama: "Ade Yudiana" },
+      { bank: "BCA", nomor: "2990816860", atasNama: "Gina Yustiani" }
     ],
     qris: ""                                        // opsional: mis. "assets/img/qris.jpg"
   },
@@ -89,7 +89,7 @@ window.CONFIG = {
 
   /* ---------- Cover / halaman pembuka ---------- */
   cover: {
-    foto: "",                                       // opsional: mis. "assets/img/cover.webp"
+    foto: "assets/img/galeri-4.jpg",                // opsional; kosong "" = cover polos krem dengan bunga
     tamuDefault: "Tamu Undangan"                    // dipakai kalau link tidak ada ?to=
   },
 

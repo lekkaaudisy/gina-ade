@@ -10,7 +10,7 @@ Target alamat: **https://gina-ade.vercel.app**
 | Tahap | Isi | Status |
 |---|---|---|
 | 1 | Kerangka halaman, tema floral, `config.js` dummy, nama tamu dari link, musik | ✅ selesai |
-| 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai (rekening masih contoh, amplop disembunyikan) |
+| 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai |
 | 3 | RSVP & ucapan ke Google Sheets | ✅ kode selesai — tinggal setup Google Sheet (bagian 9) |
 | 4 | Data asli, kompres foto, uji di berbagai HP | ⏳ |
 | 5 | Poles animasi, cek preview WhatsApp, daftar link per tamu | ⏳ |
@@ -102,15 +102,15 @@ dengan `galeri: { tampilkan: false, ... }` di `config.js`.
 Di `js/config.js` bagian `amplop`:
 
 ```js
+tampilkan: true,
 rekening: [
-  { bank: "BCA",  nomor: "1234567890",   atasNama: "Gina Yustiani" },
-  { bank: "DANA", nomor: "081234567890", atasNama: "Ade Yudiana" }
+  { bank: "BNI", nomor: "1937609862", atasNama: "Ade Yudiana" },
+  { bank: "BCA", nomor: "2990816860", atasNama: "Gina Yustiani" }
 ],
 qris: ""
 ```
 
-- **Data di atas masih CONTOH**, jadi bagian amplop disembunyikan dulu (`tampilkan: false`).
-  Setelah rekening asli diisi, ubah jadi `tampilkan: true`.
+- `tampilkan: false` = bagian amplop disembunyikan.
 - Nomor boleh pakai spasi/tanda hubung; tombol **Salin nomor** hanya menyalin angkanya.
 - Mau tambah rekening: salin satu baris `{ ... },` lalu ubah isinya. Mau hapus: hapus barisnya.
 - QRIS (opsional): upload gambar QRIS ke `assets/img/`, lalu isi `qris: "assets/img/qris.jpg"`.
