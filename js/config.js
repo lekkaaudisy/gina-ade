@@ -18,7 +18,7 @@ window.CONFIG = {
       panggilan: "Gina",
       namaLengkap: "Gina Yustiani, S.Pd.",
       keterangan: "Putri dari",                     // opsional: mis. "Putri pertama dari"
-      ayah: "Bapak Nadi (Azzami)",
+      ayah: "Bapak Nadi (AZZAMI)",
       ibu: "Ibu Juju Juhati (Almh.)",
       instagram: "",                                // opsional, tanpa @ (mis. "gina.yustiani")
       foto: ""                                      // TODO: mis. "assets/img/gina.webp" (kosong = pakai inisial)
@@ -43,7 +43,7 @@ window.CONFIG = {
     akad: { mulai: "09:00", selesai: "selesai" },
     resepsi: { mulai: "11:00", selesai: "15:00" },
     zonaWaktu: "WIB",                               // WIB / WITA / WIT (dipakai juga untuk hitung mundur)
-    tempat: "Minara Function Hall Kajene Foreset",
+    tempat: "Minara Function Hall Kajene Forest",
     alamat: "Jl. Siliwangi No. 50, Cigembang, Kuningan",
     linkMaps: "https://maps.app.goo.gl/mtuh6GpAv3epkCHc6",
     // Opsional: alamat embed peta dari Google Maps (Bagikan → Sematkan peta → salin isi src="...").
@@ -96,7 +96,7 @@ window.CONFIG = {
     doa: "Semoga Allah menjadikan pernikahan ini sakinah, mawaddah, wa rahmah.",
     // Satu baris per keluarga. Tambah/kurangi baris dengan tanda kutip & koma.
     keluarga: [
-      "Keluarga Besar Bapak Nadi (Azzami)",          // TODO: cek ulang susunan nama keluarga
+      "Keluarga Besar Bapak Nadi (AZZAMI)",          // TODO: cek ulang susunan nama keluarga
       "Keluarga Besar Bapak H. Emong Ahmad (Alm.)"
     ]
   }
