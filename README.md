@@ -11,7 +11,7 @@ Target alamat: **https://gina-ade.vercel.app**
 |---|---|---|
 | 1 | Kerangka halaman, tema floral, `config.js` dummy, nama tamu dari link, musik | ✅ selesai |
 | 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai (foto & rekening masih contoh) |
-| 3 | RSVP & ucapan ke Google Sheets | ⏳ |
+| 3 | RSVP & ucapan ke Google Sheets | ✅ kode selesai — tinggal setup Google Sheet (bagian 9) |
 | 4 | Data asli, kompres foto, uji di berbagai HP | ⏳ |
 | 5 | Poles animasi, cek preview WhatsApp, daftar link per tamu | ⏳ |
 
@@ -92,8 +92,9 @@ Kalau mau sendiri:
    misalnya `"assets/img/galeri-1.jpg",`.
 3. Foto mempelai: isi `foto: "assets/img/gina.jpg"` di bagian `mempelai`.
 
-Selama foto belum ada: bingkai mempelai menampilkan inisial, galeri menampilkan **foto contoh**
-(`assets/img/contoh/`) bertuliskan "FOTO CONTOH". Folder itu boleh dihapus setelah foto asli masuk.
+Selama foto belum ada: bingkai mempelai menampilkan inisial, dan **bagian galeri disembunyikan**
+(`galeri: { tampilkan: false, ... }` di `config.js`). Setelah foto asli masuk, ubah `false` jadi `true`.
+Folder `assets/img/contoh/` (foto contoh) boleh dihapus setelah foto asli masuk.
 
 ---
 
@@ -109,7 +110,8 @@ rekening: [
 qris: ""
 ```
 
-- **Data di atas masih CONTOH — wajib diganti sebelum link disebar.**
+- **Data di atas masih CONTOH**, jadi bagian amplop disembunyikan dulu (`tampilkan: false`).
+  Setelah rekening asli diisi, ubah jadi `tampilkan: true`.
 - Nomor boleh pakai spasi/tanda hubung; tombol **Salin nomor** hanya menyalin angkanya.
 - Mau tambah rekening: salin satu baris `{ ... },` lalu ubah isinya. Mau hapus: hapus barisnya.
 - QRIS (opsional): upload gambar QRIS ke `assets/img/`, lalu isi `qris: "assets/img/qris.jpg"`.
@@ -134,6 +136,67 @@ Buka riwayat perubahan `config.js` di GitHub, cek perubahan terakhir, atau kirim
 
 ---
 
+## 9. Google Sheets untuk RSVP & ucapan (sekali saja, ±10 menit)
+
+Selama langkah ini belum selesai, bagian **Konfirmasi Kehadiran** dan **Ucapan & Doa** otomatis
+tersembunyi, jadi tamu tidak melihat form yang belum jalan.
+
+Pakai laptop/PC supaya gampang. Nama menu di bawah ditulis versi Bahasa Indonesia (versi Inggris di dalam kurung).
+
+### A. Buat Google Sheet
+1. Buka **https://sheets.google.com** dan login dengan akun Google yang akan menyimpan data tamu.
+2. Klik kotak **Kosong** (*Blank*) bertanda **+**.
+3. Klik tulisan **Spreadsheet tanpa judul** di kiri atas → ketik `Undangan Gina & Ade` → tekan Enter.
+
+### B. Pasang kode Apps Script
+1. Di Sheet tadi, klik menu **Ekstensi** (*Extensions*) → **Apps Script**. Tab baru terbuka.
+2. Klik **Proyek tanpa judul** (*Untitled project*) di kiri atas → ketik `Undangan Gina Ade` → **Ganti nama**.
+3. Di kotak kode (file `Code.gs`) ada tulisan `function myFunction() { ... }`. Klik di kotak itu,
+   tekan **Ctrl+A** (Mac: Cmd+A) lalu **Delete** sampai kosong.
+4. Di tab lain, buka repo **gina-ade** di GitHub → folder **apps-script** → file **Code.gs** →
+   klik ikon **Copy raw file** (dua kotak bertumpuk, kanan atas kotak kode).
+5. Kembali ke tab Apps Script, klik di kotak kode → **Ctrl+V** (Mac: Cmd+V).
+6. Klik ikon **disket** (Simpan / *Save project*) di atas kotak kode.
+
+### C. Jalankan "setup" & beri izin (sekali saja)
+1. Di baris tombol atas kotak kode ada pilihan nama fungsi. Klik → pilih **setup**.
+2. Klik **▷ Jalankan** (*Run*).
+3. Muncul **Otorisasi diperlukan** (*Authorization required*) → klik **Tinjau izin** (*Review permissions*) → pilih akun Google kamu.
+4. Muncul **Google belum memverifikasi aplikasi ini** (*Google hasn't verified this app*). Ini normal karena script buatan sendiri:
+   klik **Lanjutan** (*Advanced*) → klik **Buka Undangan Gina Ade (tidak aman)** (*Go to … (unsafe)*) → klik **Izinkan** (*Allow*).
+5. Tunggu sampai di bawah muncul **Eksekusi selesai** (*Execution completed*).
+6. Buka lagi tab Google Sheet: sekarang ada tab **RSVP**, **Ucapan**, dan **Ringkasan** di bawah.
+
+### D. Terbitkan jadi Web App
+1. Di tab Apps Script, klik tombol biru **Terapkan** (*Deploy*) kanan atas → **Deployment baru** (*New deployment*).
+2. Klik ikon **roda gigi** di sebelah tulisan **Pilih jenis** (*Select type*) → pilih **Aplikasi web** (*Web app*).
+3. Isi:
+   - **Deskripsi:** `v1`
+   - **Jalankan sebagai** (*Execute as*): **Saya** (*Me*, email kamu)
+   - **Yang memiliki akses** (*Who has access*): **Siapa saja** (*Anyone*) — **bukan** "Siapa saja yang memiliki Akun Google".
+4. Klik **Terapkan** (*Deploy*). Kalau diminta izin lagi, ulangi langkah C.3–C.4.
+5. Muncul **URL aplikasi web** (*Web app URL*) yang berakhiran **/exec**. Klik **Salin** (*Copy*).
+6. Cek: tempel URL itu di tab baru browser → harus muncul tulisan
+   `{"ok":true,"info":"Undangan Gina & Ade — Apps Script aktif."}`.
+
+### E. Sambungkan ke undangan
+- **Paling gampang:** kirim URL `/exec` tadi ke Claude, biar Claude yang pasang dan tes.
+- Atau sendiri: buka `js/config.js` di GitHub (cara edit di bagian 1) → cari bagian `sheets` →
+  tempel di `url: ""` jadi `url: "https://script.google.com/macros/s/....../exec",` → **Commit changes**.
+
+Tunggu ±1 menit, buka undangan dari HP, coba kirim satu RSVP dan satu ucapan, lalu cek muncul di Sheet.
+Baris percobaan boleh dihapus setelahnya (klik kanan nomor baris → **Hapus baris**).
+
+### Sehari-hari
+- **Rekap tamu:** buka tab **Ringkasan** (jumlah yang hadir, total orang, yang tidak hadir, jumlah ucapan).
+  Kalau satu tamu mengirim RSVP lebih dari sekali, yang berlaku baris paling bawah.
+- **Hapus ucapan tidak pantas:** tab **Ucapan** → klik kanan nomor barisnya → **Hapus baris**. Hilang dari undangan saat halaman dimuat ulang.
+- **Biar pasangan ikut lihat:** tombol **Bagikan** (*Share*) kanan atas Sheet → masukkan email Gina/Ade → pilih **Pelihat** (*Viewer*).
+- **Kalau kode Apps Script diganti** (Claude akan bilang): tempel kode baru → Simpan → **Terapkan** → **Kelola deployment**
+  (*Manage deployments*) → ikon **pensil** → **Versi**: **Versi baru** (*New version*) → **Terapkan**. URL-nya tetap sama.
+
+---
+
 ## Struktur folder
 
 ```
@@ -144,7 +207,7 @@ js/main.js            ← logika (nama tamu, musik, buka undangan, animasi)
 assets/img/           ← foto + og.jpg (gambar preview WhatsApp)
 assets/ornaments/     ← ornamen bunga (SVG)
 assets/music/         ← lagu latar (lagu.mp3)
-apps-script/          ← kode Google Apps Script (dibuat di tahap 3)
+apps-script/Code.gs   ← kode Google Apps Script (disalin ke Google, lihat bagian 9)
 ```
 
 Folder `.agents/`, `.claude/`, `package.json`, dan `skills-lock.json` adalah alat bantu kerja Claude

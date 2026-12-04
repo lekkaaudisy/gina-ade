@@ -52,28 +52,42 @@ window.CONFIG = {
   },
 
   /* ---------- Galeri foto ----------
+     tampilkan: true = bagian galeri muncul, false = disembunyikan.
      Tulis lokasi foto satu per baris, pakai tanda kutip dan koma.
-     Foto ideal: lebar maks ±1200px, ukuran ±200–300 KB (Claude bisa bantu kompres).
-     Kalau daftarnya dikosongkan [ ], bagian galeri disembunyikan.     */
-  galeri: [
-    "assets/img/contoh/galeri-1.jpg",               // TODO: ganti dengan foto asli (6–12 foto)
-    "assets/img/contoh/galeri-2.jpg",
-    "assets/img/contoh/galeri-3.jpg",
-    "assets/img/contoh/galeri-4.jpg",
-    "assets/img/contoh/galeri-5.jpg",
-    "assets/img/contoh/galeri-6.jpg",
-    "assets/img/contoh/galeri-7.jpg"
-  ],
+     Foto ideal: lebar maks ±1200px, ukuran ±200–300 KB (Claude bisa bantu kompres). */
+  galeri: {
+    tampilkan: false,                               // TODO: ubah ke true setelah foto asli masuk
+    foto: [
+      "assets/img/contoh/galeri-1.jpg",             // TODO: ganti dengan foto asli (6–12 foto)
+      "assets/img/contoh/galeri-2.jpg",
+      "assets/img/contoh/galeri-3.jpg",
+      "assets/img/contoh/galeri-4.jpg",
+      "assets/img/contoh/galeri-5.jpg",
+      "assets/img/contoh/galeri-6.jpg",
+      "assets/img/contoh/galeri-7.jpg"
+    ]
+  },
 
   /* ---------- Amplop digital ----------
      Tambah/kurangi rekening dengan menyalin satu blok { ... }, jangan lupa koma di antaranya.
-     Nomor boleh pakai spasi atau tanda hubung; yang disalin tamu hanya angkanya.  */
+     Nomor boleh pakai spasi atau tanda hubung; yang disalin tamu hanya angkanya.
+     tampilkan: true = bagian amplop muncul, false = disembunyikan.               */
   amplop: {
+    tampilkan: false,                               // TODO: ubah ke true setelah rekening asli diisi
     rekening: [
       { bank: "BCA",  nomor: "1234567890",   atasNama: "Gina Yustiani" },   // TODO: data asli (INI MASIH CONTOH!)
       { bank: "DANA", nomor: "081234567890", atasNama: "Ade Yudiana" }      // TODO: data asli (INI MASIH CONTOH!)
     ],
     qris: ""                                        // opsional: mis. "assets/img/qris.jpg"
+  },
+
+  /* ---------- RSVP & ucapan (Google Sheets) ----------
+     Tempel alamat Web App dari Apps Script (berakhiran /exec) di antara tanda kutip.
+     Selama masih kosong, bagian RSVP & ucapan otomatis disembunyikan.
+     Cara membuatnya: lihat README.md bagian "Google Sheets".                  */
+  sheets: {
+    url: "",                                        // TODO: mis. "https://script.google.com/macros/s/AKfy.../exec"
+    maksTamu: 5                                     // pilihan jumlah orang di form RSVP: 1 sampai angka ini
   },
 
   /* ---------- Cover / halaman pembuka ---------- */

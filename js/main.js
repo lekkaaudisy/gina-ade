@@ -15,7 +15,9 @@
    10. Acara: jam & peta
    11. Galeri + lightbox
    12. Amplop digital (salin nomor)
-   13. Animasi muncul saat scroll
+   13. RSVP & ucapan (Google Sheets)
+   14. Rapikan pembatas bunga
+   15. Animasi muncul saat scroll
    ========================================================================== */
 (function () {
   'use strict';
@@ -434,9 +436,12 @@
   (function galeri() {
     var grid = document.querySelector('[data-gallery]');
     var section = document.getElementById('galeri');
-    var fotos = (get(C, 'galeri') || []).map(clean).filter(Boolean);
+    // galeri: { tampilkan: true/false, foto: [...] }  (format lama berupa daftar saja juga diterima)
+    var g = get(C, 'galeri') || {};
+    var daftarFoto = Array.isArray(g) ? g : (g.foto || []);
+    var fotos = daftarFoto.map(clean).filter(Boolean);
     if (!grid) return;
-    if (!fotos.length) { section.hidden = true; return; }
+    if (g.tampilkan === false || !fotos.length) { section.hidden = true; return; }
 
     var namaPasangan = [clean(get(C, 'mempelai.wanita.panggilan')), clean(get(C, 'mempelai.pria.panggilan'))]
       .filter(Boolean).join(' & ');
@@ -541,7 +546,7 @@
 
     var daftar = (get(C, 'amplop.rekening') || []).filter(function (r) { return r && clean(r.nomor); });
     var qris = clean(get(C, 'amplop.qris'));
-    if (!daftar.length && !qris) { section.hidden = true; return; }
+    if (get(C, 'amplop.tampilkan') === false || (!daftar.length && !qris)) { section.hidden = true; return; }
 
     var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -646,7 +651,324 @@
     }
   })();
 
-  /* ---------- 13. Animasi muncul saat scroll ---------- */
+  /* ---------- 13. RSVP & ucapan (Google Sheets) ----------
+     Dikirim ke Google Apps Script (lihat apps-script/Code.gs & README).
+     Selama alamatnya belum diisi di config.js, kedua bagian disembunyikan. */
+  (function sheets() {
+    var url = clean(get(C, 'sheets.url'));
+    var bagian = $all('[data-needs-sheets]');
+
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/i.test(url)) {
+      bagian.forEach(function (s) { s.hidden = true; });
+      if (url) peringatan('Alamat Apps Script di config.js (bagian sheets.url) tidak dikenali. Harus diawali https://script.google.com/ dan berakhiran /exec.');
+      return;
+    }
+
+    var tamu = namaTamu();
+    var PESAN_GAGAL = 'Maaf, belum terkirim. Periksa koneksi internet Anda, lalu coba lagi.';
+
+    // Simpan & baca jawaban di HP tamu (dibungkus try karena sebagian browser aplikasi memblokirnya)
+    function simpan(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* abaikan */ } }
+    function baca(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+
+    // Kirim data ke Apps Script. Format form biasa supaya tidak diblokir aturan CORS browser.
+    function kirim(data) {
+      var body = Object.keys(data).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(data[k] == null ? '' : data[k]);
+      }).join('&');
+      return ambil(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body
+      }).then(function (json) {
+        if (!json || !json.ok) throw new Error((json && json.error) || 'gagal');
+        return json;
+      });
+    }
+
+    // fetch + batas waktu 20 detik (sinyal HP bisa lambat)
+    function ambil(alamat, opsi) {
+      opsi = opsi || {};
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      if (ctrl) opsi.signal = ctrl.signal;
+      return fetch(alamat, opsi).then(function (r) {
+        clearTimeout(t);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }, function (err) { clearTimeout(t); throw err; });
+    }
+
+    // Bantuan form
+    function tandaiError(form, key, salah) {
+      var msg = form.querySelector('[data-error-for="' + key + '"]');
+      if (msg) msg.hidden = !salah;
+      var input = form.querySelector('#' + key);
+      if (input) input.setAttribute('aria-invalid', salah ? 'true' : 'false');
+      return salah;
+    }
+    function sibuk(form, ya, labelSibuk) {
+      var btn = form.querySelector('.form__submit');
+      var label = btn.querySelector('[data-label]');
+      if (!btn.dataset.idle) btn.dataset.idle = label.textContent;
+      btn.disabled = ya;
+      btn.setAttribute('aria-busy', ya ? 'true' : 'false');
+      label.textContent = ya ? labelSibuk : btn.dataset.idle;
+    }
+    function status(form, teks, jenis) {
+      var el = form.querySelector('[data-status]');
+      el.textContent = teks || '';
+      el.className = 'form__status' + (jenis ? ' is-' + jenis : '');
+    }
+
+    /* ----- RSVP ----- */
+    var fr = document.getElementById('form-rsvp');
+    var done = document.querySelector('[data-rsvp-done]');
+    if (fr && done) {
+      var kunciRsvp = 'undangan-rsvp:' + (tamu || '-');
+      var jumlahBox = fr.querySelector('[data-jumlah]');
+      var jumlahOpsi = fr.querySelector('[data-jumlah-options]');
+      var maks = Math.min(Math.max(parseInt(get(C, 'sheets.maksTamu'), 10) || 5, 1), 10);
+
+      // Tombol jumlah orang 1..maks
+      for (var n = 1; n <= maks; n++) {
+        var lab = document.createElement('label');
+        lab.className = 'choice choice--num';
+        var inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'jumlah';
+        inp.value = String(n);
+        inp.setAttribute('aria-label', n + ' orang');
+        if (n === 1) inp.checked = true;
+        var sp = document.createElement('span');
+        sp.textContent = String(n);
+        lab.appendChild(inp);
+        lab.appendChild(sp);
+        jumlahOpsi.appendChild(lab);
+      }
+
+      fr.elements.nama.value = tamu;
+
+      function pilihan(name) {
+        var el = fr.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+      }
+
+      fr.addEventListener('change', function (e) {
+        if (e.target.name === 'kehadiran') {
+          jumlahBox.hidden = e.target.value !== 'hadir';
+          tandaiError(fr, 'kehadiran', false);
+        }
+      });
+      fr.elements.nama.addEventListener('input', function () { tandaiError(fr, 'rsvp-nama', false); });
+
+      function tampilSelesai(data, fokus) {
+        var namaDepan = clean(data.nama);
+        done.querySelector('[data-done-title]').textContent = 'Terima kasih' + (namaDepan ? ', ' + namaDepan : '') + '!';
+        done.querySelector('[data-done-text]').textContent = data.kehadiran === 'hadir'
+          ? 'Konfirmasi kehadiran Anda (' + data.jumlah + ' orang) sudah kami terima. Sampai jumpa di hari bahagia kami.'
+          : 'Konfirmasi Anda sudah kami terima. Terima kasih atas doa restunya.';
+        fr.hidden = true;
+        done.hidden = false;
+        if (fokus) { try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); } }
+      }
+
+      // Tamu yang sudah konfirmasi dari HP ini langsung melihat jawabannya
+      var lama = baca(kunciRsvp);
+      if (lama && lama.kehadiran) tampilSelesai(lama, false);
+
+      done.querySelector('[data-rsvp-ubah]').addEventListener('click', function () {
+        var prev = baca(kunciRsvp) || {};
+        if (prev.nama) fr.elements.nama.value = prev.nama;
+        var r = fr.querySelector('input[name="kehadiran"][value="' + prev.kehadiran + '"]');
+        if (r) { r.checked = true; jumlahBox.hidden = prev.kehadiran !== 'hadir'; }
+        var j = fr.querySelector('input[name="jumlah"][value="' + prev.jumlah + '"]');
+        if (j) j.checked = true;
+        status(fr, '');
+        done.hidden = true;
+        fr.hidden = false;
+        fr.classList.add('is-visible');
+        fr.elements.nama.focus();
+      });
+
+      fr.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nama = clean(fr.elements.nama.value);
+        var kehadiran = pilihan('kehadiran');
+        var salahNama = tandaiError(fr, 'rsvp-nama', !nama);
+        var salahHadir = tandaiError(fr, 'kehadiran', !kehadiran);
+        if (salahNama) { fr.elements.nama.focus(); return; }
+        if (salahHadir) { fr.querySelector('input[name="kehadiran"]').focus(); return; }
+
+        var data = {
+          type: 'rsvp',
+          nama: nama,
+          kehadiran: kehadiran,
+          jumlah: kehadiran === 'hadir' ? pilihan('jumlah') || '1' : '0',
+          website: fr.elements.website.value
+        };
+        sibuk(fr, true, 'Mengirim…');
+        status(fr, '');
+        kirim(data).then(function () {
+          simpan(kunciRsvp, { nama: nama, kehadiran: kehadiran, jumlah: data.jumlah });
+          tampilSelesai(data, true);
+        }, function () {
+          status(fr, PESAN_GAGAL, 'error');
+        }).then(function () { sibuk(fr, false); });
+      });
+    }
+
+    /* ----- Ucapan ----- */
+    var fu = document.getElementById('form-ucapan');
+    var box = document.querySelector('[data-wishes]');
+    if (!fu || !box) return;
+
+    var list = box.querySelector('[data-wishes-list]');
+    var info = box.querySelector('[data-wishes-info]');
+    var countEl = box.querySelector('[data-wishes-count]');
+    var more = box.querySelector('[data-wishes-more]');
+    var counter = fu.querySelector('[data-counter]');
+    var semua = [];       // semua ucapan dari Sheets (terbaru di atas)
+    var tampil = 0;       // berapa yang sedang ditampilkan
+    var PER_HALAMAN = 8;
+    var sudahMuat = false;
+
+    fu.elements.nama.value = tamu;
+    fu.elements.nama.addEventListener('input', function () { tandaiError(fu, 'ucapan-nama', false); });
+    fu.elements.pesan.addEventListener('input', function () {
+      counter.textContent = fu.elements.pesan.value.length;
+      tandaiError(fu, 'ucapan-pesan', false);
+    });
+
+    // "2 jam lalu", "3 hari lalu", atau tanggal
+    function waktuLalu(iso) {
+      var t = Date.parse(iso);
+      if (!t) return '';
+      var detik = Math.max(0, (Date.now() - t) / 1000);
+      if (detik < 60) return 'baru saja';
+      if (detik < 3600) return Math.floor(detik / 60) + ' menit lalu';
+      if (detik < 86400) return Math.floor(detik / 3600) + ' jam lalu';
+      if (detik < 7 * 86400) return Math.floor(detik / 86400) + ' hari lalu';
+      var d = new Date(t);
+      return d.getDate() + ' ' + BULAN[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
+    }
+
+    function buatItem(u) {
+      var li = document.createElement('li');
+      li.className = 'wish';
+      var head = document.createElement('p');
+      head.className = 'wish__head';
+      var nm = document.createElement('span');
+      nm.className = 'wish__name';
+      nm.textContent = u.nama;
+      head.appendChild(nm);
+      var w = waktuLalu(u.waktu);
+      if (w) {
+        var tm = document.createElement('time');
+        tm.className = 'wish__time';
+        tm.dateTime = u.waktu;
+        tm.textContent = w;
+        head.appendChild(tm);
+      }
+      var msg = document.createElement('p');
+      msg.className = 'wish__text';
+      msg.textContent = u.pesan;   // textContent: aman dari kode jahil
+      li.appendChild(head);
+      li.appendChild(msg);
+      return li;
+    }
+
+    function render() {
+      list.textContent = '';
+      semua.slice(0, tampil).forEach(function (u) { list.appendChild(buatItem(u)); });
+      more.hidden = tampil >= semua.length;
+      countEl.hidden = !semua.length;
+      countEl.textContent = semua.length + ' ucapan & doa';
+      if (!semua.length) {
+        info.textContent = 'Belum ada ucapan. Jadilah yang pertama mendoakan kedua mempelai.';
+        info.hidden = false;
+      } else {
+        info.hidden = true;
+      }
+    }
+
+    function muatUcapan() {
+      info.hidden = false;
+      info.textContent = 'Memuat ucapan…';
+      ambil(url + (url.indexOf('?') < 0 ? '?' : '&') + 'action=ucapan', { method: 'GET' }).then(function (json) {
+        semua = (json && json.ucapan || []).filter(function (u) { return u && clean(u.nama) && clean(u.pesan); });
+        tampil = Math.min(PER_HALAMAN, semua.length);
+        render();
+      }, function () {
+        info.textContent = 'Ucapan belum bisa dimuat. ';
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'link-btn';
+        retry.textContent = 'Coba lagi';
+        retry.addEventListener('click', muatUcapan);
+        info.appendChild(retry);
+      });
+    }
+
+    more.addEventListener('click', function () {
+      tampil = Math.min(tampil + PER_HALAMAN, semua.length);
+      render();
+    });
+
+    // Daftar ucapan dimuat saat bagian ini hampir terlihat (hemat kuota)
+    function mulaiMuat() { if (!sudahMuat) { sudahMuat = true; muatUcapan(); } }
+    if ('IntersectionObserver' in window) {
+      var uo = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { mulaiMuat(); uo.disconnect(); }
+      }, { rootMargin: '800px 0px' });
+      uo.observe(box);
+    } else {
+      mulaiMuat();
+    }
+
+    fu.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nama = clean(fu.elements.nama.value);
+      var pesan = String(fu.elements.pesan.value || '').trim();
+      var salahNama = tandaiError(fu, 'ucapan-nama', !nama);
+      var salahPesan = tandaiError(fu, 'ucapan-pesan', !pesan);
+      if (salahNama) { fu.elements.nama.focus(); return; }
+      if (salahPesan) { fu.elements.pesan.focus(); return; }
+
+      sibuk(fu, true, 'Mengirim…');
+      status(fu, '');
+      kirim({ type: 'ucapan', nama: nama, pesan: pesan, website: fu.elements.website.value }).then(function () {
+        // Langsung tampilkan di paling atas tanpa menunggu muat ulang
+        semua.unshift({ nama: nama, pesan: pesan, waktu: new Date().toISOString() });
+        tampil = Math.min(Math.max(tampil, PER_HALAMAN) + 1, semua.length);
+        render();
+        fu.elements.pesan.value = '';
+        counter.textContent = '0';
+        status(fu, 'Terima kasih, ucapan Anda sudah terkirim.', 'ok');
+      }, function () {
+        status(fu, PESAN_GAGAL, 'error');
+      }).then(function () { sibuk(fu, false); });
+    });
+  })();
+
+  /* ---------- 14. Rapikan pembatas bunga ----------
+     Kalau ada bagian yang disembunyikan, jangan sampai dua pembatas
+     bunga muncul berdempetan.                                         */
+  (function rapikanDivider() {
+    var main = document.getElementById('isi');
+    if (!main) return;
+    var sebelumnya = null;
+    Array.prototype.forEach.call(main.children, function (el) {
+      if (el.hidden || el.classList.contains('sr-only') || el.tagName === 'FOOTER') return;
+      if (el.classList.contains('divider') && (!sebelumnya || sebelumnya.classList.contains('divider'))) {
+        el.hidden = true;
+        return;
+      }
+      sebelumnya = el;
+    });
+  })();
+
+  /* ---------- 15. Animasi muncul saat scroll ---------- */
   var revealEls = $all('[data-reveal]');
 
   // Elemen yang muncul bersamaan diberi jeda kecil berurutan

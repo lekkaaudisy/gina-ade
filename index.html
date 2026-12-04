@@ -230,16 +230,91 @@
         <div class="gallery" data-gallery></div>
       </section>
 
-      <!-- 7. RSVP — tahap 3 -->
-      <section id="rsvp" class="section section--stub">
-        <h2 class="title" data-reveal>Konfirmasi Kehadiran</h2>
-        <p class="stub" data-reveal>Formulir kehadiran menyusul.</p>
+      <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
+
+      <!-- =================================================================
+           7. RSVP — dikirim ke Google Sheets (sheet "RSVP").
+           Disembunyikan otomatis selama alamat Apps Script di config.js kosong.
+           ================================================================= -->
+      <section id="rsvp" class="section section--rsvp" aria-labelledby="judul-rsvp" data-needs-sheets>
+        <h2 class="title" id="judul-rsvp" data-reveal>Konfirmasi Kehadiran</h2>
+        <p class="lead" data-reveal>Mohon kesediaannya mengisi konfirmasi kehadiran di bawah ini.</p>
+
+        <form class="form" id="form-rsvp" novalidate data-reveal>
+          <div class="field">
+            <label class="field__label" for="rsvp-nama">Nama</label>
+            <input class="field__input" id="rsvp-nama" name="nama" type="text" maxlength="80" autocomplete="name" required>
+            <p class="field__error" data-error-for="rsvp-nama" hidden>Mohon isi nama Anda.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">Kehadiran</legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="kehadiran" value="hadir" required><span>Insya Allah hadir</span></label>
+              <label class="choice"><input type="radio" name="kehadiran" value="tidak"><span>Maaf, tidak bisa hadir</span></label>
+            </div>
+            <p class="field__error" data-error-for="kehadiran" hidden>Mohon pilih salah satu.</p>
+          </fieldset>
+
+          <!-- Jumlah orang: hanya muncul kalau memilih "hadir". Pilihan dibuat dari config (maksTamu). -->
+          <fieldset class="field" data-jumlah hidden>
+            <legend class="field__label">Jumlah yang hadir</legend>
+            <div class="choices choices--num" data-jumlah-options></div>
+          </fieldset>
+
+          <!-- Jebakan robot spam: disembunyikan dari manusia, jangan dihapus -->
+          <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="btn form__submit" type="submit">
+            <span data-label>Kirim Konfirmasi</span>
+          </button>
+          <p class="form__status" data-status role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Tampil setelah konfirmasi terkirim (juga saat tamu membuka lagi undangannya) -->
+        <div class="done" data-rsvp-done tabindex="-1" hidden>
+          <svg class="done__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="done__title" data-done-title>Terima kasih!</p>
+          <p class="done__text" data-done-text></p>
+          <button class="link-btn" type="button" data-rsvp-ubah>Ubah jawaban</button>
+        </div>
       </section>
 
-      <!-- 8. Ucapan & doa — tahap 3 -->
-      <section id="ucapan" class="section section--stub">
-        <h2 class="title" data-reveal>Ucapan &amp; Doa</h2>
-        <p class="stub" data-reveal>Formulir ucapan menyusul.</p>
+      <!-- =================================================================
+           8. UCAPAN & DOA — dikirim ke & dibaca dari Google Sheets (sheet "Ucapan")
+           ================================================================= -->
+      <section id="ucapan" class="section section--ucapan" aria-labelledby="judul-ucapan" data-needs-sheets>
+        <h2 class="title" id="judul-ucapan" data-reveal>Ucapan &amp; Doa</h2>
+        <p class="lead" data-reveal>Kirimkan ucapan dan doa terbaik untuk kedua mempelai.</p>
+
+        <form class="form" id="form-ucapan" novalidate data-reveal>
+          <div class="field">
+            <label class="field__label" for="ucapan-nama">Nama</label>
+            <input class="field__input" id="ucapan-nama" name="nama" type="text" maxlength="80" autocomplete="name" required>
+            <p class="field__error" data-error-for="ucapan-nama" hidden>Mohon isi nama Anda.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ucapan-pesan">Ucapan &amp; doa</label>
+            <textarea class="field__input field__input--area" id="ucapan-pesan" name="pesan" rows="4" maxlength="500" required></textarea>
+            <p class="field__hint"><span data-counter>0</span>/500</p>
+            <p class="field__error" data-error-for="ucapan-pesan" hidden>Mohon tulis ucapan Anda.</p>
+          </div>
+
+          <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="btn form__submit" type="submit">
+            <span data-label>Kirim Ucapan</span>
+          </button>
+          <p class="form__status" data-status role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Daftar ucapan (terbaru di atas) -->
+        <div class="wishes" data-wishes aria-live="polite">
+          <p class="wishes__count" data-wishes-count hidden></p>
+          <p class="wishes__info" data-wishes-info>Memuat ucapan…</p>
+          <ol class="wishes__list" data-wishes-list></ol>
+          <button class="btn btn--outline wishes__more" type="button" data-wishes-more hidden>Tampilkan ucapan lainnya</button>
+        </div>
       </section>
 
       <img class="divider" src="assets/ornaments/divider.svg" alt="" aria-hidden="true">
