@@ -11,7 +11,7 @@ Target alamat: **https://gina-ade.vercel.app**
 |---|---|---|
 | 1 | Kerangka halaman, tema floral, `config.js` dummy, nama tamu dari link, musik | ✅ selesai |
 | 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai |
-| 3 | RSVP & ucapan ke Google Sheets | ✅ kode selesai — tinggal setup Google Sheet (bagian 9) |
+| 3 | RSVP & ucapan ke Google Sheets | ✅ tersambung (perlu uji kirim dari HP) |
 | 4 | Data asli, kompres foto, uji di berbagai HP | ⏳ |
 | 5 | Poles animasi, cek preview WhatsApp, daftar link per tamu | ⏳ |
 

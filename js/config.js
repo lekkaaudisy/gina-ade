@@ -83,7 +83,7 @@ window.CONFIG = {
      Selama masih kosong, bagian RSVP & ucapan otomatis disembunyikan.
      Cara membuatnya: lihat README.md bagian "Google Sheets".                  */
   sheets: {
-    url: "",                                        // TODO: mis. "https://script.google.com/macros/s/AKfy.../exec"
+    url: "https://script.google.com/macros/s/AKfycbznC4CXDGt54Hcs0Uql1oVrdvTAodc6QOgX6cXWh-h0mwbJP9zHyOe6wJR9ovM_8D9G/exec",
     maksTamu: 5                                     // pilihan jumlah orang di form RSVP: 1 sampai angka ini
   },
 
