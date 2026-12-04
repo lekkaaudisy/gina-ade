@@ -1,0 +1,9 @@
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Dependensi alat bantu (dipasang ulang dengan: npm install)
+node_modules/
+
+# File sistem
+.DS_Store
+Thumbs.db

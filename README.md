@@ -1,0 +1,118 @@
+# Undangan Digital Gina & Ade
+
+Undangan pernikahan digital (HTML + CSS + JavaScript polos, tanpa build step).
+Target alamat: **https://gina-ade.vercel.app**
+
+---
+
+## Status pengerjaan
+
+| Tahap | Isi | Status |
+|---|---|---|
+| 1 | Kerangka halaman, tema floral, `config.js` dummy, nama tamu dari link, musik | ✅ selesai |
+| 2 | Countdown, acara + peta, galeri, amplop digital | ⏳ |
+| 3 | RSVP & ucapan ke Google Sheets | ⏳ |
+| 4 | Data asli, kompres foto, uji di berbagai HP | ⏳ |
+| 5 | Poles animasi, cek preview WhatsApp, daftar link per tamu | ⏳ |
+
+---
+
+## 1. Mengganti data undangan
+
+Semua data ada di **satu file**: `js/config.js`. File lain tidak perlu disentuh.
+
+Cara edit langsung di GitHub (tanpa install apa pun):
+
+1. Buka repo **gina-ade** di github.com.
+2. Klik folder **js** → klik file **config.js**.
+3. Klik ikon **pensil** (✏️ "Edit this file") di kanan atas kotak kode.
+4. Ganti teks di antara tanda kutip `"..."`. Jangan hapus tanda kutip, koma, atau kurung kurawal.
+5. Baris yang ada tulisan `// TODO` masih data contoh — semuanya wajib diganti.
+6. Klik tombol hijau **Commit changes...** → klik **Commit changes** lagi.
+7. Tunggu ±1 menit, Vercel otomatis memperbarui website.
+
+Tips: kalau ragu, kirim datanya ke Claude saja, biar Claude yang isi.
+
+---
+
+## 2. Deploy pertama ke Vercel (sekali saja)
+
+1. Buka **https://vercel.com** → klik **Sign Up** → pilih **Continue with GitHub** → izinkan akses.
+2. Setelah masuk dashboard, klik **Add New...** (kanan atas) → pilih **Project**.
+3. Di daftar "Import Git Repository", cari **gina-ade** → klik **Import**.
+   - Kalau repo tidak muncul: klik **Adjust GitHub App Permissions** → pilih akun GitHub → centang repo **gina-ade** → **Save**.
+4. Di halaman "Configure Project":
+   - **Project Name:** `gina-ade` (ini yang menentukan alamat `gina-ade.vercel.app`)
+   - **Framework Preset:** pilih **Other**
+   - Bagian lain biarkan apa adanya.
+5. Klik **Deploy**. Tunggu sampai muncul tulisan selamat / konfeti.
+6. Klik **Continue to Dashboard** → di bagian **Domains** terlihat alamatnya. Klik untuk membuka.
+
+Setelah ini, setiap ada perubahan di branch `main` (dari Claude atau edit `config.js`), Vercel otomatis deploy ulang.
+
+> Kalau nama `gina-ade` sudah dipakai orang lain, Vercel akan memberi alamat lain (mis. `gina-ade-xxxx.vercel.app`). Kabari Claude supaya alamat di preview WhatsApp ikut disesuaikan.
+
+---
+
+## 3. Link per tamu
+
+Tambahkan `?to=` + nama tamu di belakang alamat. Spasi ditulis `+` atau `%20`:
+
+```
+https://gina-ade.vercel.app/?to=Budi+Santoso
+https://gina-ade.vercel.app/?to=Dr.+H.+Ahmad+Fauzi
+```
+
+Cover akan menampilkan **"Kepada Yth. Bapak/Ibu/Saudara/i — Budi Santoso"**.
+Tanpa `?to=`, tertulis **"Tamu Undangan"**.
+
+Daftar link untuk semua tamu akan dibuatkan di tahap 5.
+
+---
+
+## 4. Menambahkan lagu latar
+
+1. Siapkan file MP3 instrumental, ukuran ±3–5 MB, **bebas royalti** (karena website ini juga dipakai portofolio publik). Rekomendasi: **https://pixabay.com/music/** (Pixabay Content License: boleh dipakai komersial, tanpa wajib mencantumkan nama).
+2. Ganti nama filenya jadi **`lagu.mp3`**.
+3. Di GitHub, buka folder **assets** → **music** → klik **Add file** → **Upload files** → seret file `lagu.mp3` → **Commit changes**.
+4. Catat judul lagu & link sumbernya di bagian "Sumber & lisensi" di bawah (atau kirim ke Claude).
+
+Selama file belum ada, tombol musik otomatis disembunyikan dan undangan tetap berjalan normal.
+
+---
+
+## 5. Menambahkan foto (tahap 4)
+
+Nanti cukup kirim foto ke Claude, atau upload ke `assets/img/` lalu tulis namanya di `config.js`
+(`foto: "assets/img/gina.webp"`). Foto akan dikompres dulu supaya website tetap ringan.
+Selama foto belum ada, bingkai menampilkan inisial nama.
+
+---
+
+## Struktur folder
+
+```
+index.html            ← halaman utama
+css/style.css         ← tampilan (warna, font, animasi)
+js/config.js          ← DATA UNDANGAN (satu-satunya file yang diedit)
+js/main.js            ← logika (nama tamu, musik, buka undangan, animasi)
+assets/img/           ← foto + og.jpg (gambar preview WhatsApp)
+assets/ornaments/     ← ornamen bunga (SVG)
+assets/music/         ← lagu latar (lagu.mp3)
+apps-script/          ← kode Google Apps Script (dibuat di tahap 3)
+```
+
+Folder `.agents/`, `.claude/`, `package.json`, dan `skills-lock.json` adalah alat bantu kerja Claude
+(skill desain & pengecekan). Tidak ikut tampil di website.
+
+---
+
+## Sumber & lisensi
+
+| Aset | Sumber | Lisensi |
+|---|---|---|
+| Ornamen bunga (`assets/ornaments/*.svg`) | Dibuat khusus untuk proyek ini | Milik sendiri, bebas dipakai komersial |
+| Font Great Vibes, Cormorant Garamond, Lato, Amiri | Google Fonts | SIL Open Font License 1.1 (bebas komersial) |
+| Terjemahan QS. Ar-Rum: 21 | Terjemahan Al-Qur'an Kementerian Agama RI | — |
+| Lagu latar | _belum ada_ | _isi saat lagu ditambahkan_ |
+| Foto | _belum ada_ | Milik mempelai |

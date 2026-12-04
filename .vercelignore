@@ -1,0 +1,10 @@
+# File yang tidak perlu ikut ke website (alat bantu kerja Claude)
+.agents
+.claude
+.playwright-cli
+node_modules
+package.json
+package-lock.json
+skills-lock.json
+CLAUDE.md
+apps-script

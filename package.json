@@ -1,0 +1,8 @@
+{
+  "name": "gina-ade",
+  "private": true,
+  "description": "Undangan digital Gina & Ade (situs statis, tanpa build). package.json hanya untuk alat bantu Playwright CLI.",
+  "devDependencies": {
+    "@playwright/cli": "^0.1.25"
+  }
+}
