@@ -141,7 +141,8 @@
     var foto = clean(data.foto);
     if (img && foto) {
       img.alt = 'Foto ' + (clean(data.namaLengkap) || nama);
-      img.loading = 'lazy';
+      // Catatan: jangan pakai loading="lazy" di sini. Gambar masih tersembunyi
+      // sampai selesai dimuat, dan browser tidak memuat gambar lazy yang tersembunyi.
       img.decoding = 'async';
       img.onload = function () { img.hidden = false; if (initial) initial.hidden = true; };
       img.src = foto;
@@ -460,6 +461,10 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       img.onerror = function () { btn.classList.add('is-broken'); };
+      // Foto mendatar dibuat selebar 2 kolom supaya tidak terpotong
+      img.onload = function () {
+        if (img.naturalWidth > img.naturalHeight * 1.15) btn.classList.add('is-wide');
+      };
       img.src = src;
       btn.appendChild(img);
       btn.addEventListener('click', function () { buka(i, btn); });

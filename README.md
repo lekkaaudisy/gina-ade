@@ -10,7 +10,7 @@ Target alamat: **https://gina-ade.vercel.app**
 | Tahap | Isi | Status |
 |---|---|---|
 | 1 | Kerangka halaman, tema floral, `config.js` dummy, nama tamu dari link, musik | ✅ selesai |
-| 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai (foto & rekening masih contoh) |
+| 2 | Countdown, acara + peta, galeri, amplop digital | ✅ selesai (rekening masih contoh, amplop disembunyikan) |
 | 3 | RSVP & ucapan ke Google Sheets | ✅ kode selesai — tinggal setup Google Sheet (bagian 9) |
 | 4 | Data asli, kompres foto, uji di berbagai HP | ⏳ |
 | 5 | Poles animasi, cek preview WhatsApp, daftar link per tamu | ⏳ |
@@ -92,9 +92,8 @@ Kalau mau sendiri:
    misalnya `"assets/img/galeri-1.jpg",`.
 3. Foto mempelai: isi `foto: "assets/img/gina.jpg"` di bagian `mempelai`.
 
-Selama foto belum ada: bingkai mempelai menampilkan inisial, dan **bagian galeri disembunyikan**
-(`galeri: { tampilkan: false, ... }` di `config.js`). Setelah foto asli masuk, ubah `false` jadi `true`.
-Folder `assets/img/contoh/` (foto contoh) boleh dihapus setelah foto asli masuk.
+Kalau foto dikosongkan, bingkai mempelai menampilkan inisial. Bagian galeri bisa disembunyikan
+dengan `galeri: { tampilkan: false, ... }` di `config.js`.
 
 ---
 
@@ -223,6 +222,5 @@ Folder `.agents/`, `.claude/`, `package.json`, dan `skills-lock.json` adalah ala
 | Font Great Vibes, Cormorant Garamond, Lato, Amiri | Google Fonts | SIL Open Font License 1.1 (bebas komersial) |
 | Terjemahan QS. Ar-Rum: 21 | Terjemahan Al-Qur'an Kementerian Agama RI | — |
 | Lagu latar (`assets/music/lagu.mp3`, dikompres ke 128 kbps ±4 MB) | _judul & link sumber belum dicatat_ | _pastikan bebas royalti / boleh komersial_ |
-| Foto | _belum ada_ | Milik mempelai |
-| Foto contoh galeri (`assets/img/contoh/`) | Dibuat khusus untuk proyek ini | Milik sendiri (sementara, diganti foto asli) |
+| Foto mempelai & galeri (`assets/img/gina.jpg`, `ade.jpg`, `galeri-*.jpg`) | Foto prewedding mempelai (watermark fotografer "DIRASA") | Milik mempelai — izin tampil di portofolio perlu ditanyakan |
 | Gambar preview WhatsApp (`assets/img/og.jpg`) | Dibuat khusus untuk proyek ini | Milik sendiri — dibuat ulang tiap nama/tanggal berubah |

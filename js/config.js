@@ -21,7 +21,7 @@ window.CONFIG = {
       ayah: "Bapak Nadi (AZZAMI)",
       ibu: "Ibu Juju Juhati (Almh.)",
       instagram: "",                                // opsional, tanpa @ (mis. "gina.yustiani")
-      foto: ""                                      // TODO: mis. "assets/img/gina.webp" (kosong = pakai inisial)
+      foto: "assets/img/gina.jpg"                   // kosong "" = pakai inisial
     },
     pria: {
       panggilan: "Ade",
@@ -30,7 +30,7 @@ window.CONFIG = {
       ayah: "Bapak H. Emong Ahmad (Alm.)",
       ibu: "Ibu Hj. Titin Sutini (Almh.)",
       instagram: "",                                // opsional, tanpa @
-      foto: ""                                      // TODO: mis. "assets/img/ade.webp"
+      foto: "assets/img/ade.jpg"
     }
   },
 
@@ -56,15 +56,12 @@ window.CONFIG = {
      Tulis lokasi foto satu per baris, pakai tanda kutip dan koma.
      Foto ideal: lebar maks ±1200px, ukuran ±200–300 KB (Claude bisa bantu kompres). */
   galeri: {
-    tampilkan: false,                               // TODO: ubah ke true setelah foto asli masuk
+    tampilkan: true,
     foto: [
-      "assets/img/contoh/galeri-1.jpg",             // TODO: ganti dengan foto asli (6–12 foto)
-      "assets/img/contoh/galeri-2.jpg",
-      "assets/img/contoh/galeri-3.jpg",
-      "assets/img/contoh/galeri-4.jpg",
-      "assets/img/contoh/galeri-5.jpg",
-      "assets/img/contoh/galeri-6.jpg",
-      "assets/img/contoh/galeri-7.jpg"
+      "assets/img/galeri-1.jpg",
+      "assets/img/galeri-2.jpg",
+      "assets/img/galeri-3.jpg",
+      "assets/img/galeri-4.jpg"
     ]
   },
 
