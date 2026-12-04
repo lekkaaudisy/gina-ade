@@ -221,6 +221,6 @@ Folder `.agents/`, `.claude/`, `package.json`, dan `skills-lock.json` adalah ala
 | Ornamen bunga (`assets/ornaments/*.svg`) | Dibuat khusus untuk proyek ini | Milik sendiri, bebas dipakai komersial |
 | Font Great Vibes, Cormorant Garamond, Lato, Amiri | Google Fonts | SIL Open Font License 1.1 (bebas komersial) |
 | Terjemahan QS. Ar-Rum: 21 | Terjemahan Al-Qur'an Kementerian Agama RI | — |
-| Lagu latar (`assets/music/lagu.mp3`, dikompres ke 128 kbps ±4 MB) | _judul & link sumber belum dicatat_ | _pastikan bebas royalti / boleh komersial_ |
+| Lagu latar (`assets/music/lagu.mp3`, dikompres ke 128 kbps ±4 MB) | Dimainkan sendiri (keyboard) oleh adik Rakan | Milik keluarga; pemain mengizinkan dipakai di undangan & portofolio |
 | Foto mempelai & galeri (`assets/img/gina.jpg`, `ade.jpg`, `galeri-*.jpg`) | Foto prewedding mempelai (watermark fotografer "DIRASA") | Milik mempelai — izin tampil di portofolio perlu ditanyakan |
-| Gambar preview WhatsApp (`assets/img/og.jpg`) | Dibuat khusus untuk proyek ini | Milik sendiri — dibuat ulang tiap nama/tanggal berubah |
+| Gambar preview WhatsApp (`assets/img/og.jpg`) | Dibuat khusus untuk proyek ini dari foto mempelai | Milik sendiri — dibuat ulang tiap nama/tanggal/foto berubah |
