@@ -12,27 +12,27 @@
     <path id="p2" d="M0 0C-14 -5 -14 -23 0 -24C14 -23 14 -5 0 0Z"/>
     <path id="p3" d="M0 0C-8 -3 -8 -13 0 -14C8 -13 8 -3 0 0Z"/>
     <g id="rose">
-      <g fill="#EBCBC3" fill-opacity=".95">
+      <g fill="#EEDDBA" fill-opacity=".95">
         <use xlink:href="#p1"/><use xlink:href="#p1" transform="rotate(72)"/><use xlink:href="#p1" transform="rotate(144)"/><use xlink:href="#p1" transform="rotate(216)"/><use xlink:href="#p1" transform="rotate(288)"/>
       </g>
-      <g fill="#DBA79F" fill-opacity=".9">
+      <g fill="#D6B985" fill-opacity=".9">
         <use xlink:href="#p2" transform="rotate(36)"/><use xlink:href="#p2" transform="rotate(108)"/><use xlink:href="#p2" transform="rotate(180)"/><use xlink:href="#p2" transform="rotate(252)"/><use xlink:href="#p2" transform="rotate(324)"/>
       </g>
-      <g fill="#C98A82" fill-opacity=".9">
+      <g fill="#BB9157" fill-opacity=".9">
         <use xlink:href="#p3"/><use xlink:href="#p3" transform="rotate(90)"/><use xlink:href="#p3" transform="rotate(180)"/><use xlink:href="#p3" transform="rotate(270)"/>
       </g>
-      <path d="M-1 -1c3 -2 6 1 4 4c-2 3 -7 2 -7 -2c0 -5 6 -8 10 -5" fill="none" stroke="#A8645E" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M-1 -1c3 -2 6 1 4 4c-2 3 -7 2 -7 -2c0 -5 6 -8 10 -5" fill="none" stroke="#8C6A35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
     <!-- Kuncup -->
     <g id="bud">
-      <path d="M0 0C-7 -4 -7 -14 0 -18C7 -14 7 -4 0 0Z" fill="#D9A39B"/>
-      <path d="M0 0C-4 -3 -4 -10 0 -13C4 -10 4 -3 0 0Z" fill="#C4857D"/>
-      <path d="M0 0C-6 1 -9 -4 -8 -8M0 0C6 1 9 -4 8 -8" fill="none" stroke="#7E8F70" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M0 0C-7 -4 -7 -14 0 -18C7 -14 7 -4 0 0Z" fill="#D2B47E"/>
+      <path d="M0 0C-4 -3 -4 -10 0 -13C4 -10 4 -3 0 0Z" fill="#B08546"/>
+      <path d="M0 0C-6 1 -9 -4 -8 -8M0 0C6 1 9 -4 8 -8" fill="none" stroke="#776B45" stroke-width="1.6" stroke-linecap="round"/>
     </g>
   </defs>
 
   <!-- Tangkai -->
-  <g fill="none" stroke="#8A9A7B" stroke-width="2" stroke-linecap="round">
+  <g fill="none" stroke="#8A7B50" stroke-width="2" stroke-linecap="round">
     <path d="M-6 44C60 34 150 12 252 20"/>
     <path d="M40 -6C34 70 22 150 12 254"/>
     <path d="M150 26C168 40 182 46 204 48" stroke-width="1.4"/>
@@ -40,31 +40,31 @@
   </g>
 
   <!-- Daun sepanjang tangkai atas -->
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(96 33) rotate(-28)"/>
-  <use xlink:href="#leaf" fill="#8A9A7B" transform="translate(104 31) rotate(24) scale(.9)"/>
-  <use xlink:href="#leaf" fill="#6F8063" transform="translate(178 20) rotate(-20) scale(.85)"/>
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(186 19) rotate(22) scale(.75)"/>
-  <use xlink:href="#leaf" fill="#8A9A7B" transform="translate(232 19) rotate(-4) scale(.6)"/>
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(204 48) rotate(10) scale(.5)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(96 33) rotate(-28)"/>
+  <use xlink:href="#leaf" fill="#8A7B50" transform="translate(104 31) rotate(24) scale(.9)"/>
+  <use xlink:href="#leaf" fill="#66593A" transform="translate(178 20) rotate(-20) scale(.85)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(186 19) rotate(22) scale(.75)"/>
+  <use xlink:href="#leaf" fill="#8A7B50" transform="translate(232 19) rotate(-4) scale(.6)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(204 48) rotate(10) scale(.5)"/>
 
   <!-- Daun sepanjang tangkai kiri -->
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(31 100) rotate(62)"/>
-  <use xlink:href="#leaf" fill="#8A9A7B" transform="translate(30 104) rotate(14) scale(.9)"/>
-  <use xlink:href="#leaf" fill="#6F8063" transform="translate(18 190) rotate(70) scale(.85)"/>
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(18 192) rotate(22) scale(.7)"/>
-  <use xlink:href="#leaf" fill="#8A9A7B" transform="translate(14 238) rotate(84) scale(.6)"/>
-  <use xlink:href="#leaf" fill="#A7B59A" transform="translate(46 206) rotate(80) scale(.5)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(31 100) rotate(62)"/>
+  <use xlink:href="#leaf" fill="#8A7B50" transform="translate(30 104) rotate(14) scale(.9)"/>
+  <use xlink:href="#leaf" fill="#66593A" transform="translate(18 190) rotate(70) scale(.85)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(18 192) rotate(22) scale(.7)"/>
+  <use xlink:href="#leaf" fill="#8A7B50" transform="translate(14 238) rotate(84) scale(.6)"/>
+  <use xlink:href="#leaf" fill="#B3A577" transform="translate(46 206) rotate(80) scale(.5)"/>
 
   <!-- Daun di belakang mawar besar -->
-  <use xlink:href="#leaf" fill="#6F8063" transform="translate(66 62) rotate(28) scale(1.05)"/>
-  <use xlink:href="#leaf" fill="#8A9A7B" transform="translate(62 66) rotate(64) scale(1.05)"/>
+  <use xlink:href="#leaf" fill="#66593A" transform="translate(66 62) rotate(28) scale(1.05)"/>
+  <use xlink:href="#leaf" fill="#8A7B50" transform="translate(62 66) rotate(64) scale(1.05)"/>
 
   <!-- Buah beri kecil -->
-  <g fill="#C98A82">
+  <g fill="#BB9157">
     <circle cx="132" cy="50" r="3.2"/><circle cx="139" cy="56" r="2.6"/><circle cx="128" cy="58" r="2.4"/>
     <circle cx="56" cy="128" r="3.2"/><circle cx="62" cy="136" r="2.6"/><circle cx="52" cy="138" r="2.4"/>
   </g>
-  <g fill="none" stroke="#8A9A7B" stroke-width="1">
+  <g fill="none" stroke="#8A7B50" stroke-width="1">
     <path d="M122 38L132 50M122 38L139 56M122 38L128 58"/>
     <path d="M38 120L56 128M38 120L62 136M38 120L52 138"/>
   </g>

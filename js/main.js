@@ -982,6 +982,17 @@
       }
       sebelumnya = el;
     });
+
+    // Pita gelap (hitung mundur & RSVP) sudah jadi pemisah sendiri,
+    // jadi ornamen pembatas yang menempel di atas/bawahnya disembunyikan.
+    var terlihat = Array.prototype.filter.call(main.children, function (el) {
+      return !el.hidden && !el.classList.contains('sr-only');
+    });
+    terlihat.forEach(function (el, i) {
+      if (!el.classList.contains('divider')) return;
+      var gelap = function (x) { return x && x.classList.contains('section--dark'); };
+      if (gelap(terlihat[i - 1]) || gelap(terlihat[i + 1])) el.hidden = true;
+    });
   })();
 
   /* ---------- 15. Animasi muncul saat scroll ---------- */

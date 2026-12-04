@@ -42,6 +42,7 @@ File ini dibaca otomatis oleh Claude Code setiap kali kerja di repo ini. Ikuti s
 
 - **Tema:** Floral / rustic — bunga, sentuhan cat air, nuansa hangat.
 - **Palet awal:** krem/ivory untuk latar, sage green & dusty rose untuk aksen, cokelat hangat untuk teks.
+- **Palet sekarang (dipilih Rakan, 4 Des 2026, "Opsi B"):** disesuaikan dengan foto prewedding — krem/ivory untuk latar, cokelat sogan untuk teks & tombol, emas tua untuk aksen, ornamen bunga zaitun-emas. Bagian Hitung Mundur & RSVP pakai pita cokelat espresso (#2E241E) dengan teks krem & aksen emas.
 - **Font (Google Fonts):** script untuk nama mempelai (mis. *Great Vibes* / *Parisienne*), serif untuk judul (mis. *Cormorant Garamond*), sans-serif untuk isi (mis. *Lato* / *Poppins*).
 - **Animasi:** halus — fade/slide saat scroll, ornamen bunga bergoyang pelan. Jangan berat di HP murah.
 - **Aset:** ornamen harus berlisensi bebas pakai komersial. Catat sumber dan lisensi di README.
