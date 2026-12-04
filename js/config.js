@@ -107,7 +107,7 @@ window.CONFIG = {
     doa: "Semoga Allah menjadikan pernikahan ini sakinah, mawaddah, wa rahmah.",
     // Satu baris per keluarga. Tambah/kurangi baris dengan tanda kutip & koma.
     keluarga: [
-      "Keluarga Besar Bapak Nadi (AZZAMI)",          // TODO: cek ulang susunan nama keluarga
+      "Keluarga Besar Bapak Nadi (AZZAMI)",
       "Keluarga Besar Bapak H. Emong Ahmad (Alm.)"
     ]
   }
